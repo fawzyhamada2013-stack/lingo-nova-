@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoNova - تعلم اللغات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div id="screen-app-lang" class="screen active">
+            <h1 class="logo">LingoNova</h1>
+            <p class="instruction" data-key="welcome">مرحباً بك! اختر لغة التطبيق للبدء:</p>
+            <div class="options-vertical">
+                <button class="btn btn-primary" onclick="setAppLanguage('ar')">العربية</button>
+                <button class="btn btn-primary" onclick="setAppLanguage('en')">English</button>
+            </div>
+        </div>
+
+        <div id="screen-target-lang" class="screen">
+            <h2 data-key="choose_target">ما هي اللغة التي تريد تعلمها؟</h2>
+            <div class="options-grid">
+                <button class="btn btn-outline" onclick="setTargetLanguage('en')">🇺🇸 English</button>
+                <button class="btn btn-outline" onclick="setTargetLanguage('de')">🇩🇪 German</button>
+                <button class="btn btn-outline" onclick="setTargetLanguage('fr')">🇫🇷 French</button>
+                <button class="btn btn-outline" onclick="setTargetLanguage('es')">🇪🇸 Spanish</button>
+            </div>
+        </div>
+
+        <div id="screen-level-select" class="screen">
+            <h2 data-key="select_level_title">اختر مستواك التعليمي</h2>
+            
+            <div class="main-levels">
+                <button class="btn-tab active" id="tab-beginner" onclick="switchMainLevel('beginner')" data-key="lvl_beginner">مبتدئ</button>
+                <button class="btn-tab" id="tab-intermediate" onclick="switchMainLevel('intermediate')" data-key="lvl_intermediate">متوسط</button>
+                <button class="btn-tab" id="tab-advanced" onclick="switchMainLevel('advanced')" data-key="lvl_advanced">محترف</button>
+            </div>
+
+            <p class="instruction" data-key="select_sublevel">اختر أحد المستويات الـ 15 الفرعية:</p>
+            <div id="sublevels-container" class="sublevels-grid"></div>
+        </div>
+
+        <div id="screen-quiz" class="screen">
+            <div class="quiz-header">
+                <button class="btn-close" onclick="exitToLevels()">✕</button>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+                </div>
+                <div id="quiz-status">1/15</div>
+            </div>
+
+            <div class="question-box">
+                <button id="btn-audio-speak" class="btn-audio" onclick="triggerAudioWord()">
+                    🔊 <span data-key="listen_word">استمع للكلمة</span>
+                </button>
+                <h3 id="question-text">ما معنى هذه الكلمة؟</h3>
+            </div>
+
+            <div id="quiz-options" class="options-vertical" style="display: none;"></div>
+
+            <div id="quiz-input-container" class="input-container" style="display: none;">
+                <input type="text" id="user-translation-input" placeholder="..." autocomplete="off">
+                <button id="btn-check-input" class="btn btn-primary" onclick="checkWrittenAnswer()" data-key="check_btn">تحقق</button>
+            </div>
+
+            <div id="feedback-panel" class="feedback-panel">
+                <p id="feedback-message"></p>
+                <button id="btn-next" class="btn btn-success" onclick="nextQuestion()" data-key="next_btn" style="display: none;">التالي</button>
+            </div>
+        </div>
+
+        <div id="screen-result" class="screen">
+            <div class="result-card">
+                <div class="result-icon">🎉</div>
+                <h2 data-key="congrats">تهانينا! لقد أتممت المستوى</h2>
+                <p id="result-score">لقد أجبت بشكل صحيح</p>
+                <button class="btn btn-primary" onclick="exitToLevels()" data-key="continue_btn">متابعة</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
